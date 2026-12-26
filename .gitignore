@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+data/raw/
+data/processed/
+# Keep order-level data private
+reports/cleaning/*.csv

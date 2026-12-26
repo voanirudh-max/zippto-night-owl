@@ -1,0 +1,26 @@
+source_file,raw_city,canonical_city_candidate,row_count
+customers.csv,Bengaluru,Bengaluru,14374
+customers.csv,Gurugram,Gurugram,7527
+customers.csv,Hyderabad,Hyderabad,7458
+customers.csv,Mumbai,Mumbai,12641
+orders.csv,BLR,Bengaluru,11501
+orders.csv,Bangalore,Bengaluru,11578
+orders.csv,Bengaluru,Bengaluru,80300
+orders.csv,bengaluru ,Bengaluru,11624
+orders.csv,Gurgaon,Gurugram,9228
+orders.csv,Gurugram,Gurugram,42640
+orders.csv,gurugram,Gurugram,9088
+orders.csv,Hyd,Hyderabad,9035
+orders.csv,Hyderabad,Hyderabad,42111
+orders.csv,hyderabad ,Hyderabad,9041
+orders.csv,Bombay,Mumbai,15687
+orders.csv,Mumbai,Mumbai,72839
+orders.csv,mumbai,Mumbai,15577
+riders.csv,Bengaluru,Bengaluru,60
+riders.csv,Gurugram,Gurugram,60
+riders.csv,Hyderabad,Hyderabad,60
+riders.csv,Mumbai,Mumbai,60
+stores.csv,Bengaluru,Bengaluru,7
+stores.csv,Gurugram,Gurugram,7
+stores.csv,Hyderabad,Hyderabad,7
+stores.csv,Mumbai,Mumbai,7

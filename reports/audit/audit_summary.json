@@ -1,0 +1,200 @@
+{
+  "input_files": {
+    "orders.csv": {
+      "rows": 340249,
+      "columns": [
+        "order_id",
+        "customer_id",
+        "store_id",
+        "rider_id",
+        "city",
+        "created_at",
+        "source_system",
+        "status",
+        "gmv",
+        "discount",
+        "delivery_fee",
+        "promo_code",
+        "promised_minutes",
+        "delivered_minutes",
+        "is_test"
+      ],
+      "missing_cells": 299820
+    },
+    "customers.csv": {
+      "rows": 42000,
+      "columns": [
+        "customer_id",
+        "city",
+        "signup_date"
+      ],
+      "missing_cells": 0
+    },
+    "experiment_assignment.csv": {
+      "rows": 42000,
+      "columns": [
+        "customer_id",
+        "experiment_group",
+        "assigned_at"
+      ],
+      "missing_cells": 0
+    },
+    "riders.csv": {
+      "rows": 240,
+      "columns": [
+        "rider_id",
+        "city"
+      ],
+      "missing_cells": 0
+    },
+    "stores.csv": {
+      "rows": 28,
+      "columns": [
+        "store_id",
+        "city",
+        "night_enabled"
+      ],
+      "missing_cells": 0
+    },
+    "cost_rider_by_hour.csv": {
+      "rows": 24,
+      "columns": [
+        "hour",
+        "rider_cost_per_order"
+      ],
+      "missing_cells": 0
+    }
+  },
+  "orders": {
+    "raw_rows": 340249,
+    "order_id_profile": {
+      "rows": 340249,
+      "unique_keys": 336547,
+      "duplicate_rows_beyond_first": 3702,
+      "duplicate_key_groups": 3702,
+      "null_key_rows": 0
+    },
+    "test_rows": 917,
+    "status_counts": {
+      "DELIVERED": 321328,
+      "REFUNDED": 10128,
+      "CANCELLED": 8793
+    },
+    "delivered_rows_before_dedup": 321328,
+    "delivered_rows_after_dedup_only": 317851,
+    "utc_z_suffix_rows": 102224,
+    "timestamp_parse_failures": 0,
+    "source_system_counts": {
+      "app": 238025,
+      "legacy_pos": 102224
+    },
+    "missing_by_column": {
+      "order_id": 0,
+      "customer_id": 0,
+      "store_id": 0,
+      "rider_id": 0,
+      "city": 0,
+      "created_at": 0,
+      "source_system": 0,
+      "status": 0,
+      "gmv": 0,
+      "discount": 0,
+      "delivery_fee": 0,
+      "promo_code": 280899,
+      "promised_minutes": 0,
+      "delivered_minutes": 18921,
+      "is_test": 0
+    },
+    "negative_gmv_rows": 10128,
+    "refund_rows": 10128,
+    "refund_duplicate_rows_beyond_first": 123,
+    "refund_candidate_parent_missing_rows": 0,
+    "refund_suffix_rows": 10128,
+    "test_rows_overlapping_duplicate_rows": 17
+  },
+  "join_coverage": {
+    "order_customer_ids_missing_from_customers": 1,
+    "order_store_ids_missing_from_stores": 0,
+    "order_rider_ids_missing_from_riders": 0,
+    "order_customer_ids_missing_from_assignments": 1,
+    "orders_with_null_customer_id": 0,
+    "orders_with_null_store_id": 0,
+    "orders_with_null_rider_id": 0
+  },
+  "dimension_key_profiles": {
+    "customers": {
+      "rows": 42000,
+      "unique_keys": 42000,
+      "duplicate_rows_beyond_first": 0,
+      "duplicate_key_groups": 0,
+      "null_key_rows": 0
+    },
+    "experiment_assignment": {
+      "rows": 42000,
+      "unique_keys": 42000,
+      "duplicate_rows_beyond_first": 0,
+      "duplicate_key_groups": 0,
+      "null_key_rows": 0
+    },
+    "stores": {
+      "rows": 28,
+      "unique_keys": 28,
+      "duplicate_rows_beyond_first": 0,
+      "duplicate_key_groups": 0,
+      "null_key_rows": 0
+    },
+    "riders": {
+      "rows": 240,
+      "unique_keys": 240,
+      "duplicate_rows_beyond_first": 0,
+      "duplicate_key_groups": 0,
+      "null_key_rows": 0
+    }
+  },
+  "city_audit": {
+    "raw_distinct_city_values": 13,
+    "unmapped_city_variant_rows": 0,
+    "variant_file": "city_variants.csv"
+  },
+  "cost_audit": {
+    "rider_cost_hours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "cost_sheet": {
+      "gross_margin_on_goods": 0.22,
+      "packaging_cost_per_order": 7.0,
+      "night_store_cost_per_store_per_night_inr": 2300.0,
+      "notes": "Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders."
+    }
+  },
+  "notes": [
+    "No raw input file was modified.",
+    "UTC Z-suffix count is a raw-format diagnostic; confirm source_system semantics before conversion.",
+    "Refund parent matching uses the candidate -R suffix rule only for profiling.",
+    "Duplicate counts are based on repeated order_id, not full-row equality.",
+    "City mapping is a diagnostic candidate; review city_variants.csv before applying it."
+  ]
+}

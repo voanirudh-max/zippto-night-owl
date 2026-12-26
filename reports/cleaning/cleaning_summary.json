@@ -1,0 +1,9 @@
+{
+    "raw_rows": 340249,
+    "refund_rows": 10005,
+    "test_order_rows": 917,
+    "duplicate_rows_in_non_refund_orders": 7124,
+    "cross_source_order_ids": 1493,
+    "canonical_order_rows": 325642,
+    "unique_canonical_order_ids": 325642
+}
