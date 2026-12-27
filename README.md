@@ -267,6 +267,10 @@ Run the dashboard:
 streamlit run dashboard_app.py
 ```
 
+The dashboard provides city, Day/Night, individual IST hour, business-date range, and experiment-group filters. These filters flow through the delivered-order KPIs, city/hour/week views, experiment outcomes, and order-level drill-down. Experiment rates retain all assigned users in the selected cohort as their denominator, including users with no Night orders.
+
+The dashboard reads `data/processed/delivered_orders.csv`, `data/processed/unit_economics_orders.csv`, and `data/processed/refund_transactions.csv`, plus `data/raw/experiment_assignment.csv` and `data/raw/customers.csv`.
+
 The raw competition datasets are not included in the public repository. Place the supplied datasets in the expected `data/raw/` directory before rerunning the data-processing scripts.
 
 ## 13. Final Conclusion
