@@ -156,7 +156,31 @@ test_orders.to_csv(
 refunds.to_csv(
     OUT / "refund_transactions.csv", index=False
 )
+# Validate refund-to-order linkage
+parent_ids = set(orders["order_id"])
 
+refunds["parent_order_found"] = (
+    refunds["parent_order_id"].isin(parent_ids)
+)
+print("\nREFUND AMOUNT AUDIT")
+print("Refund columns:", refunds.columns.tolist())
+
+for col in ["gmv", "discount", "delivery_fee"]:
+    if col in refunds.columns:
+        print(f"{col} total:", pd.to_numeric(
+            refunds[col], errors="coerce"
+        ).sum())
+refund_gmv = pd.to_numeric(refunds["gmv"], errors="coerce")
+
+print("\nREFUND SIGN CHECK")
+print("Negative:", (refund_gmv < 0).sum())
+print("Positive:", (refund_gmv > 0).sum())
+print("Zero:", (refund_gmv == 0).sum())
+print("Missing:", refund_gmv.isna().sum())
+print("\nREFUND LINKAGE AUDIT")
+print("Total refunds:", len(refunds))
+print("Matched refunds:", refunds["parent_order_found"].sum())
+print("Unmatched refunds:", (~refunds["parent_order_found"]).sum())
 # 8. Validate one row per order
 if orders["order_id"].duplicated().any():
     raise ValueError("Duplicate order IDs remain after deduplication.")

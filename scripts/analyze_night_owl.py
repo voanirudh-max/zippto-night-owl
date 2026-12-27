@@ -1,50 +1,78 @@
 
+
+
 import pandas as pd
+from pathlib import Path
 
-df = pd.read_csv("data/processed/canonical_orders.csv")
+# 1. File locations
+DATA = Path("data/processed")
+REPORTS = Path("reports/cleaning")
+REPORTS.mkdir(parents=True, exist_ok=True)
 
-df["created_at_ist"] = pd.to_datetime(df["created_at_ist"])
+# 2. Load canonical orders
+df = pd.read_csv(DATA / "canonical_orders.csv")
 
-launch = pd.Timestamp("2026-09-28", tz="Asia/Kolkata")
+# 3. Parse timestamps and verify IST
+df["created_at_ist"] = pd.to_datetime(
+    df["created_at_ist"],
+    errors="coerce"
+)
 
-df = df[
-    (df["created_at_ist"] >= launch) &
-    (df["status"].str.upper().str.strip() == "DELIVERED")
+assert df["created_at_ist"].notna().all(), "Missing timestamps"
+
+# 4. Keep only delivered orders
+delivered = df[
+    df["status"].str.upper().eq("DELIVERED")
 ].copy()
 
-for col in ["gmv", "discount", "delivery_fee"]:
-    df[col] = pd.to_numeric(df[col], errors="coerce")
+assert delivered["order_id"].is_unique
 
-df["goods_gross_profit"] = 0.22 * (df["gmv"] - df["discount"])
-
-df["gross_profit_before_operating_costs"] = (
-    df["goods_gross_profit"] + df["delivery_fee"]
+# 5. Extract hour and business date
+delivered["hour"] = delivered["created_at_ist"].dt.hour
+delivered["business_date"] = (
+    delivered["created_at_ist"].dt.date
 )
 
-print(df[[
-    "order_id",
-    "goods_gross_profit",
-    "gross_profit_before_operating_costs"
-]].head())
+# 6. Classify Day and Night
+delivered["period"] = "Day"
 
-print("Rows analysed:", len(df))
+delivered.loc[
+    delivered["hour"].between(0, 3),
+    "period"
+] = "Night"
 
-df["hour"] = df["created_at_ist"].dt.hour
-
-df["period"] = df["hour"].apply(
-    lambda h: "Night" if 0 <= h < 4 else "Day"
+# 7. Apply exact launch cutoff
+launch_cutoff = pd.Timestamp(
+    "2026-09-28 00:00:00",
+    tz="Asia/Kolkata"
 )
 
-summary = df.groupby("period").agg(
-    orders=("order_id", "nunique"),
-    gmv=("gmv", "sum"),
-    goods_gross_profit=("goods_gross_profit", "sum"),
-    gross_profit=("gross_profit_before_operating_costs", "sum")
+delivered["since_launch"] = (
+    delivered["created_at_ist"] >= launch_cutoff
 )
 
-summary["gross_profit_per_order"] = (
-    summary["gross_profit"] / summary["orders"]
+# 8. Save analytical dataset
+delivered.to_csv(
+    DATA / "delivered_orders.csv",
+    index=False
 )
 
-print("\n=== DAY VS NIGHT PROFITABILITY ===")
-print(summary.round(2))
+# 9. Validation summary
+print("Delivered orders:", len(delivered))
+print("Unique order IDs:", delivered["order_id"].nunique())
+
+print("\nDay/Night split:")
+print(delivered["period"].value_counts())
+
+print("\nSince launch:")
+print(delivered["since_launch"].value_counts())
+
+print("\nNight orders since launch:")
+print(
+    len(delivered[
+        delivered["since_launch"] &
+        delivered["period"].eq("Night")
+    ])
+)
+
+print("\nSaved: data/processed/delivered_orders.csv")

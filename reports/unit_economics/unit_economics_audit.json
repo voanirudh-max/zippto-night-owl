@@ -1,0 +1,12 @@
+{
+    "post_launch_delivered_orders": 173726,
+    "unique_orders": 173726,
+    "matched_refund_transactions": 5677,
+    "refund_transactions_not_linked_to_delivered_orders": 4328,
+    "night_enabled_stores": 16,
+    "calendar_nights": 56,
+    "total_store_night_slots": 896,
+    "zero_order_store_nights": 0,
+    "total_night_store_cost": 2060800.0,
+    "zero_order_night_store_cost": 0.0
+}

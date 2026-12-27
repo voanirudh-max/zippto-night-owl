@@ -7,3 +7,8 @@ data/raw/
 data/processed/
 # Keep order-level data private
 reports/cleaning/*.csv
+.agents/
+.claude/
+*.bak
+*.before-redesign*
+.streamlit/secrets.toml
